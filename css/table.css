@@ -1,0 +1,249 @@
+.sample-input { width: 15rem; resize: vertical; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 4px; }
+#planTable .sample-summary { white-space: pre-line; text-align: left; min-width: 14rem; font-variant-numeric: tabular-nums; }
+#planTable .sample-alert { color: var(--danger); background: var(--danger-bg); }
+#sampleReport { margin-bottom: 12px; overflow-wrap: anywhere; }
+
+
+.table-actions .custom-cols-list {
+  margin-top: 0;
+  justify-content: flex-end;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.table-actions .custom-cols-list:empty { display: none; }
+
+.table-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.summary-pill {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.summary-pill.economy {
+  background-color: var(--success-bg);
+  border-color: #a7f3d0;
+  color: var(--success);
+}
+
+.export-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.table-wrapper {
+  overflow-x: clip;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  max-height: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th, td {
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: var(--surface-alt);
+  box-shadow: inset 0 -1px 0 var(--border-strong);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  font-weight: 600;
+  color: #334155;
+}
+
+th.critical-th {
+  background-color: var(--warn-bg);
+  color: #92400e;
+}
+
+tr:hover td {
+  background-color: #f8fafc;
+}
+
+/* Слева от переключающихся факторов аккуратная синяя полосочка и слегка синеватый фон */
+td.cell-switched {
+  border-left: 3px solid var(--primary);
+  background-color: var(--primary-soft);
+  font-weight: 600;
+}
+
+td.cell-negative {
+  color: #92400e;
+}
+
+.res-btn-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.res-opt-btn {
+  padding: 2px 7px;
+  font-size: 0.76rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.res-opt-btn.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.res-opt-btn.active-fail {
+  background-color: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.res-opt-btn.active-ok {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
+}
+
+.inline-cell-input {
+  width: 100%;
+  min-width: 130px;
+  box-sizing: border-box;
+  padding: 3px 6px;
+  font-size: 0.82rem;
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+textarea.inline-cell-input {
+  display: block;
+  resize: none;
+  overflow: hidden;
+  min-height: 1.6em;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.inline-cell-input:hover, .inline-cell-input:focus {
+  border-color: var(--border-strong);
+  background-color: var(--surface);
+}
+
+.stat-num-input {
+  width: 58px;
+  padding: 3px 5px;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+/* Строки с пропущенным результатом становятся серыми */
+tr.row-skipped td {
+  background-color: #f1f5f9 !important;
+  color: #94a3b8 !important;
+}
+
+tr.row-skipped td.cell-switched {
+  border-left-color: #cbd5e1;
+}
+
+.res-opt-btn.active-skip {
+  background-color: #64748b;
+  border-color: #64748b;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Убираем браузерные кнопки +- у полей ввода статистики */
+.stat-num-input {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.stat-num-input::-webkit-outer-spin-button,
+.stat-num-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+td.editable-td {
+  padding: 2px 4px;
+  cursor: text;
+}
+
+td.editable-td .stat-num-input,
+td.editable-td .inline-cell-input {
+  width: 100%;
+  min-width: 68px;
+  box-sizing: border-box;
+}
+
+/* Подсветка строк со статистически значимым отклонением от среднего.
+   Цвет держим на строке, а ячейки оставляем прозрачными: тогда подсветка
+   не теряется, когда выключен показ переключений факторов. */
+tr.row-stat-high { background-color: #fef2f2; }
+tr.row-stat-low { background-color: #ecfdf5; }
+#planTable tr.row-stat-high td,
+#planTable tr.row-stat-low td { background-color: transparent; }
+
+tr.row-stat-low {
+  background-color: #ecfdf5;
+}
+
+.stat-sig-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.stat-sig-badge.high {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.stat-sig-badge.low {
+  background-color: #d1fae5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.stat-sig-badge.neutral {
+  color: var(--muted);
+  font-weight: 400;
+}

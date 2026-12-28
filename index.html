@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where is my BUG?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%9B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/factors.css">
+  <link rel="stylesheet" href="css/table.css">
+  <link rel="stylesheet" href="css/analytics.css">
+  <link rel="stylesheet" href="css/input-tools.css">
+  <link rel="stylesheet" href="css/factor-tools.css">
+  <link rel="stylesheet" href="css/rule-tools.css">
+  <link rel="stylesheet" href="css/grid-tools.css">
+  <link rel="stylesheet" href="css/operator.css">
+  <link rel="stylesheet" href="css/minimal.css">
+  <link rel="stylesheet" href="css/plots.css">
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/toc.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-title">
+    <h1 data-en="Combinatorial experiment planner for localizing complex faults">Комбинаторный планировщик экспериментов для локализации сложных неисправностей</h1>
+    <span class="header-sub" data-en="Generating test matrices, optimizing switching weights, and isolating root causes">Генерация тестовых матриц, оптимизация весов переключений и изоляция корневых причин</span>
+  </div>
+  <div class="btn-group history-tools">
+    <button type="button" class="btn btn-sm" id="btnUndo" title="Отменить (Ctrl+Z)" data-en-title="Undo (Ctrl+Z)" data-en="↶ Undo" disabled>↶ Отменить</button>
+    <button type="button" class="btn btn-sm" id="btnRedo" title="Повторить (Ctrl+Y)" data-en-title="Redo (Ctrl+Y)" data-en="↷ Redo" disabled>↷ Повторить</button>
+    <div class="lang-switch" role="group" aria-label="Язык интерфейса" data-en-aria="Interface language">
+      <button type="button" class="btn btn-sm" data-lang="ru" title="Русский" data-en-title="Russian">RU</button>
+      <button type="button" class="btn btn-sm" data-lang="en" title="Английский" data-en-title="English">EN</button>
+    </div>
+    <button type="button" class="btn btn-sm" id="btnTheme" aria-label="Включить тёмную тему">🌙</button>
+  </div>
+  <div class="header-toolbar">
+    <div class="experiment-selectors">
+      <select id="exampleSelect" aria-label="Встроенные примеры" data-en-aria="Built-in examples" title="Встроенные примеры" data-en-title="Built-in examples"></select>
+      <select id="presetSelect" aria-label="Сохранённые пресеты" data-en-aria="Saved presets" title="Сохранённые пресеты" data-en-title="Saved presets"></select>
+    </div>
+    <button type="button" class="btn btn-sm" id="btnSavePreset" title="Сохранить в слоты браузера" data-en-title="Save to browser slots" data-en="💾 Save preset">💾 Сохранить пресет</button>
+    <button type="button" class="btn btn-sm" id="btnImportPresets" data-en="Import preset bundle">Импортировать набор пресетов</button>
+    <input type="file" id="presetsInput" accept=".json,application/json" hidden>
+    <button type="button" class="btn btn-sm" id="btnExportPresets" title="Все сохранённые пресеты и изменённые примеры с результатами" data-en-title="All saved presets and modified examples with results" data-en="Export preset bundle">Экспортировать набор пресетов</button>
+    <button type="button" class="btn btn-sm" id="btnRestoreExample" data-en="Restore original example" hidden>Вернуть исходный пример</button>
+    <button type="button" class="btn btn-danger btn-sm" id="btnDeletePreset" style="display: none;" title="Удалить выбранный пользовательский пресет" data-en-title="Delete selected user preset" data-en="🗑️ Delete preset">🗑️ Удалить пресет</button>
+    <button type="button" class="btn btn-danger btn-sm" id="btnDeleteAllPresets" style="display: none;" title="Удалить все сохранённые пресеты и правки встроенных примеров" data-en-title="Delete every saved preset and modifications of built-in examples" data-en="🗑️ Delete all presets">🗑️ Удалить все пресеты</button>
+    <button type="button" class="btn btn-sm" id="btnShareUrl" title="Скопировать ссылку на конфигурацию" data-en-title="Copy configuration link">🔗 Share URL</button>
+    <button type="button" class="btn btn-sm" id="btnImportFile" data-en="📂 Import CSV/JSON">📂 Импорт CSV/JSON</button>
+    <input type="file" id="fileInput" accept=".csv,.json,text/csv,application/json" hidden>
+    <button type="button" class="btn btn-danger btn-sm" id="btnReset" data-en="↺ Reset">↺ Сброс</button>
+
+  </div>
+</header>
+
+<main class="app-main">
+  <nav class="toc" id="toc" aria-label="Разделы страницы" data-en-aria="Page sections">
+    <button type="button" data-target="sectionFactors" title="Факторы и значения" data-en-title="Factors and values">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/><circle cx="5" cy="4" r="1.7"/><circle cx="10" cy="8" r="1.7"/><circle cx="6.5" cy="12" r="1.7"/></svg>
+      <span data-en="Factors">Факторы</span></button>
+    <button type="button" data-target="sectionConstraints" title="Ограничения и обязательные тесты" data-en-title="Constraints and mandatory tests">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M4.2 11.8 11.8 4.2"/></svg>
+      <span data-en="Constraints">Ограничения</span></button>
+    <button type="button" data-target="sectionClassifier" title="Бинарная классификация ошибок" data-en-title="Binary error classification">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="5" width="13" height="6" rx="3"/><circle cx="5.2" cy="8" r="2"/></svg>
+      <span data-en="Classifier">Классификатор</span></button>
+    <button type="button" data-target="sectionRepro" title="Статистическая воспроизводимость" data-en-title="Statistical reproducibility">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.7-3.8"/><path d="M13 2.4V5h-2.6"/></svg>
+      <span data-en="Reproducibility">Воспроизводимость</span></button>
+    <button type="button" data-target="sectionStrategy" title="Стратегия экспериментов" data-en-title="Experiment strategy">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="12.5" r="1.8"/><circle cx="12.5" cy="3.5" r="1.8"/><path d="M5.3 12.5h3.2a2.4 2.4 0 0 0 0-4.8H7.5a2.4 2.4 0 0 1 0-4.8h3.2"/></svg>
+      <span data-en="Strategy">Стратегия</span></button>
+    <button type="button" data-target="sectionTable" title="Таблица результатов" data-en-title="Results table">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6.2h12M6.4 6.2v7.3"/></svg>
+      <span data-en="Table">Таблица</span></button>
+    <button type="button" data-target="analyticsSection" title="Анализ данных" data-en-title="Data analysis">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11"/><path d="M4.3 13.5V8.5M8 13.5V4.5M11.7 13.5V6.5"/></svg>
+      <span data-en="Analysis">Анализ</span></button>
+  </nav>
+  <section class="card" id="exampleInfo" hidden>
+    <strong id="exampleProblem"></strong>
+    <p id="exampleInput"></p>
+    <p id="exampleDescription"></p>
+    <details><summary data-en="Method and reference answer">Метод и эталонный ответ</summary><p id="exampleAnswer"></p></details>
+  </section>
+  <!-- 1. Факторы и значения, веса переключений -->
+  <section class="card" id="sectionFactors">
+    <div class="card-header">
+      <h2 class="card-title" data-en="1. Factors and values, switching weights">1. Факторы и значения, веса переключений</h2>
+      <div class="btn-group header-actions">
+        <button type="button" class="btn btn-sm" id="btnAddRange" data-en="+ Step values">+ Значения с шагом</button>
+        <button type="button" class="btn btn-sm" id="btnAddTumbler" data-en="+ N-tumbler">+ N-тумблер</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnAddFactor" data-en="+ Add factor">+ Добавить фактор</button>
+      </div>
+    </div>
+
+    <div id="factorsGrid" class="factors-grid"></div>
+    <label class="experiment-description"><span data-en="Description">Описание</span>
+      <textarea id="experimentDescription" rows="1" placeholder="Общая пометка по эксперименту" data-en-placeholder="Overall experiment note"></textarea>
+    </label>
+    <dialog id="factorDialog" aria-labelledby="factorDialogTitle">
+      <form class="factor-card" id="factorForm">
+        <strong id="factorDialogTitle"></strong>
+        <fieldset id="rangeFields">
+          <label><span data-en="Factor name">Название фактора</span><input id="rangeName" required value="Напряжение (В)"></label>
+          <div class="range-params">
+            <label><span data-en="Start">Начало</span><input id="rangeStart" type="number" step="any" value="3" required></label>
+            <label><span data-en="End">Конец</span><input id="rangeEnd" type="number" step="any" value="5" required></label>
+            <label><span data-en="Step">Шаг</span><input id="rangeStep" type="number" min="0.0001" step="any" value="0.5" required></label>
+          </div>
+          <small data-en="Up to 100 values. For a descending range, set the end below the start.">До 100 значений. Для убывания укажите конец меньше начала.</small>
+        </fieldset>
+        <fieldset id="tumblerFields">
+          <label><span data-en="Tumbler name">Имя тумблера</span><input id="tumblerName" value="SW" required></label>
+          <div class="range-params">
+            <label><span data-en="Start index">Стартовый индекс</span><input id="tumblerStart" type="number" min="0" max="999999" value="0" required></label>
+            <label><span data-en="Count (1–20)">Количество (1–20)</span><input id="tumblerCount" type="number" min="1" max="20" value="2" required></label>
+          </div>
+          <p id="modeCount" aria-live="polite"></p>
+          <button type="button" id="showModes" class="btn btn-sm" data-en="Show combinations" hidden>Показать комбинации</button>
+          <div id="modePreview" hidden>
+            <small data-en="Uncheck impossible modes. They will be added to constraints.">Снимите галочки у невозможных режимов. Они попадут в ограничения.</small>
+            <div class="mode-scroll"><table id="modeTable"></table></div>
+            <div id="modePager" class="btn-group" hidden>
+              <button class="btn btn-sm" type="button" id="prevModes" data-en="Back">Назад</button>
+              <span id="modePage"></span>
+              <button class="btn btn-sm" type="button" id="nextModes" data-en="Next">Далее</button>
+            </div>
+          </div>
+        </fieldset>
+        <div id="factorError" role="alert"></div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-sm" id="cancelFactor" data-en="Cancel">Отмена</button>
+          <button class="btn btn-primary btn-sm" id="submitFactor" data-en="Add">Добавить</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
+  <!-- 2. Ограничения -->
+  <section class="card" id="sectionConstraints">
+    <div class="card-header" style="margin-bottom: 8px;">
+      <div>
+        <h2 class="card-title" data-en="2. Constraints and required tests">2. Ограничения и обязательные тесты</h2>
+        <span class="hint-inline" data-en="Excluding physically or logically incompatible factor combinations">Исключение физически или логически несовместимых комбинаций факторов</span>
+      </div>
+      <button type="button" class="btn btn-sm" id="btnAddConstraint" data-en="+ Add rule">+ Добавить правило</button>
+    </div>
+    <div id="constraintsList" class="constraints-list"></div>
+    <div class="sub-panel">
+      <div class="sub-panel-header">
+        <div>
+          <div class="sub-panel-title" data-en="Required tests">Обязательные тесты</div>
+          <span class="hint-inline"><span data-en="In N-wise mode, add here a combination that must not be skipped, for example the conditions of a known failure. With full enumeration, all valid combinations are already included.">В режиме N-wise добавьте сюда сочетание, которое нельзя пропустить, например условия известного сбоя. При полном переборе все допустимые сочетания уже включены.</span><br>
+            <strong data-en="Additions">Дополнения</strong><span data-en=" — combinations of values of those factors that you did not specify in the test. «One valid» — a single matching row in the plan is enough. «All valid» — the plan will include all variants allowed by the constraints."> — сочетания значений тех</strong> факторов, которые вы не задали в тесте. «Одно допустимое» — достаточно одной подходящей строки в плане. «Все допустимые» — в план войдут все варианты, разрешённые ограничениями.</span></span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnAddMustInclude" data-en="+ Add test">+ Добавить тест</button>
+      </div>
+      <div id="mustIncludeList" class="constraints-list"></div>
+    </div>
+  </section>
+
+  <!-- 3. Бинарная классификация ошибок (OK/FAIL) -->
+  <section class="card" id="sectionClassifier">
+    <div class="card-header" style="margin-bottom: 0;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+        <label class="card-toggle-title">
+          <input type="checkbox" id="chkColResult" checked>
+          <h2 class="card-title" data-en="3. Binary error classification (OK/FAIL)">3. Бинарная классификация ошибок (OK/FAIL)</h2>
+        </label>
+        <span class="hint-inline" data-en="Quickly tag runs with status buttons in the table">Быстрая разметка прогонов кнопками статуса в таблице</span>
+      </div>
+      <div id="resultBulkActions" class="btn-group header-actions"></div>
+    </div>
+    <div id="resultStatusConfig" class="status-config-grid"></div>
+  </section>
+
+  <!-- 4. Статистическая воспроизводимость -->
+  <section class="card" id="sectionRepro">
+    <div class="card-header" style="margin-bottom: 0;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+        <label class="card-toggle-title">
+          <input type="checkbox" id="chkColStats">
+          <h2 class="card-title" data-en="4. Statistical reproducibility">4. Статистическая воспроизводимость</h2>
+        </label>
+        <span class="hint-inline" data-en="Tracking attempt counts and highlighting rows with a statistically significant deviation from the mean">Учёт числа попыток и подсветка строк со статистически значимым отклонением от среднего</span>
+      </div>
+      <div id="statsBulkActions" class="btn-group header-actions">
+        <div id="sampleOptions" hidden>
+          <label class="toggle-chip"><input type="checkbox" id="chkColSamples"><span data-en="Add sample values column"> Добавить поле значений выборки</span></label>
+        </div>
+      </div>
+    </div>
+    <div id="statsConfigGrid" class="status-config-grid"></div>
+  </section>
+
+  <!-- 5. Стратегия выборки и порядок проведения -->
+  <section class="card" id="sectionStrategy">
+    <div class="card-header">
+      <h2 class="card-title" data-en="5. Sampling strategy and run order">5. Стратегия выборки и порядок проведения</h2>
+    </div>
+    <div class="strategy-layout">
+      <div class="strategy-col">
+        <div class="strategy-label" data-en="SAMPLE SIZE (COVERAGE ALGORITHM)">ОБЪЕМ ВЫБОРКИ (АЛГОРИТМ ПОКРЫТИЯ)</div>
+        <div class="strategy-cards">
+          <div class="strategy-card" id="cardModeNWise" role="button" tabindex="0">
+            <div class="strategy-card-main">
+              <div class="strategy-card-title" data-en="Combination coverage (N-wise)">Покрытие сочетаний (N-wise)</div>
+              <div class="strategy-card-desc" data-en="Coverage of N-combinations + 100% for ⚡ critical">Покрытие N-сочетаний + 100% для ⚡ критичных</div>
+            </div>
+            <label class="nwise-inline-box" onclick="event.stopPropagation()">
+              <span>N =</span>
+              <input type="number" id="nWiseValue" min="2" max="12" value="2" title="N не больше числа активных факторов" data-en-title="N must not exceed the number of active factors">
+            </label>
+          </div>
+
+          <div class="strategy-card" id="cardModeFull" role="button" tabindex="0">
+            <div class="strategy-card-main">
+              <div class="strategy-card-title" data-en="Full enumeration">Полный перебор</div>
+              <div class="strategy-card-desc" data-en="100% Cartesian product">100% декартово произведение</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strategy-col">
+        <div class="strategy-label" data-en="ORDER OF THE EXPERIMENT SERIES">ПОРЯДОК СЕРИИ ЭКСПЕРИМЕНТОВ</div>
+        <div class="strategy-sort-row">
+          <select id="sortMode">
+            <option value="lex" selected data-en="Lexicographic (no optimizations)">Лексикографический (без оптимизаций)</option>
+            <option value="weighted_gray" data-en="Weighted Gray code (respecting switching weights)">Взвешенный код Грэя (учёт весов переключения)</option>
+            <option value="gray" data-en="Minimize switching (Gray code / Hamming)">Минимизация переключений (Код Грэя / Хэмминг)</option>
+            <option value="random" data-en="Randomized (random order)">Randomized (случайный порядок)</option>
+          </select>
+          <button type="button" class="btn" id="btnShuffle" style="display: none;" data-en="🎲 Shuffle">🎲 Перемешать</button>
+        </div>
+        <div id="sortModeDesc" class="strategy-sort-desc"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Таблица экспериментов -->
+  <section class="card" id="sectionTable">
+    <div class="card-header">
+      <h2 class="card-title" data-en="6. Experiment table">6. Таблица экспериментов</h2>
+      <div class="btn-group header-actions table-actions">
+        <label class="toggle-chip"><input type="checkbox" id="chkColComment" checked><span data-en="Comment"> Комментарий</span></label>
+        <label class="toggle-chip"><input type="checkbox" id="chkColLink"><span data-en="Link"> Ссылка</span></label>
+        <div id="customColsList" class="custom-cols-list"></div>
+        <button type="button" class="btn btn-sm" id="btnAddCustomCol" data-en="+ Custom column">+ Своя колонка</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btnClearTable" title="Очистить статусы, статистику и комментарии в таблице" data-en-title="Clear statuses, statistics, and comments in the table" data-en="🧹 Clear table">🧹 Очистить таблицу</button>
+      </div>
+    </div>
+
+
+    <div class="table-top-bar">
+      <div id="summaryBar" class="summary-bar"></div>
+      <div class="export-group">
+        <button type="button" class="btn btn-sm" id="btnCopyJira">Copy for JIRA table</button>
+        <button type="button" class="btn btn-sm" id="btnCopyMd">Copy for Markdown table</button>
+        <button type="button" class="btn btn-sm" id="btnCopyCsv">Copy for csv</button>
+        <button type="button" class="btn btn-sm" id="btnDownloadCsv">Download CSV</button>
+        <button type="button" class="btn btn-sm" id="btnDownloadJson">Download JSON</button>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="planTable"></table>
+    </div>
+  </section>
+
+
+  <!-- 7. Анализ результатов -->
+  <section class="card" id="analyticsSection">
+    <div class="card-header">
+      <h2 class="card-title" data-en="7. Results analysis">7. Анализ результатов</h2>
+      <button type="button" class="btn btn-sm" id="btnRunAnalysis" data-en="🔍 Refresh analysis">🔍 Обновить анализ</button>
+    </div>
+    <div id="coverageBar" hidden></div>
+    <div id="completionBar" hidden></div>
+    <div id="hypothesisControls" hidden></div>
+    <div id="hypothesisReport" class="analytics-box" aria-live="polite" hidden></div>
+    <div id="sampleReport" class="analytics-box" hidden></div>
+    <div id="analyticsOutput" class="analytics-grid">
+      <p class="hint-text"><span data-en="Mark run results in the table (for example, ">Отметьте результаты прогонов в таблице (например, </span><code>FAIL</code><span data-en=" or enable «Statistical reproducibility») to see the factors with the greatest impact."> или включите «Статистическая воспроизводимость»), чтобы увидеть факторы с наибольшим влиянием.</span></p>
+    </div>
+    <div id="minimalRanking" hidden></div>
+    <div id="statisticsOutput" class="analytics-grid" hidden></div>
+    <div id="analyticsDetails" class="analytics-grid"></div>
+    <div id="plots" hidden></div>
+    <div id="statisticsDetails" class="analytics-grid" hidden></div>
+    <div id="histograms" class="analytics-block" hidden></div>
+    <div id="factorMatrix" class="analytics-block" hidden></div>
+  </section>
+</main>
+
+<dialog id="restoreDialog" aria-label="Восстановление примера" data-en-aria="Restore example">
+  <form method="dialog" class="factor-card">
+    <strong data-en="Restore original example?">Вернуть исходный пример?</strong>
+    <span data-en="Local changes to this example will be discarded.">Локальные изменения этого примера будут удалены.</span>
+    <div class="btn-group">
+      <button class="btn btn-sm" value="cancel" autofocus data-en="Cancel">Отмена</button>
+      <button class="btn btn-sm btn-danger" value="restore" data-en="Restore">Восстановить</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/state.js"></script>
+<script src="js/cases-data.js"></script>
+<script src="js/combinatorics.js"></script>
+<script src="js/examples.js"></script>
+<script src="js/examples-en.js"></script>
+<script src="js/factors-ui.js"></script>
+<script src="js/table-ui.js"></script>
+<script src="js/clarify.js"></script>
+<script src="js/vendor/simple-statistics.min.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/histograms.js"></script>
+<script src="js/coverage.js"></script>
+<script src="js/completion.js"></script>
+<script src="js/factor-matrix.js"></script>
+<script src="js/vendor/numerics.min.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/io.js"></script>
+<script src="js/tumblers.js"></script>
+<script src="js/input-tools.js"></script>
+<script src="js/factor-tools.js"></script>
+<script src="js/rule-tools.js"></script>
+<script src="js/grid-tools.js"></script>
+<script src="js/operator.js"></script>
+<script src="js/minimal.js"></script>
+<script src="js/plots.js"></script>
+<script src="js/workspace.js"></script>
+<script src="js/app.js"></script>
+<script src="js/theme.js"></script>
+</body>
+</html>

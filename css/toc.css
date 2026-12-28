@@ -1,0 +1,68 @@
+/* Короткое оглавление страницы слева. */
+.app-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.toc {
+  grid-column: 1;
+  /* Занимаем все строки: заголовки разделов автоматически встают во вторую колонку. */
+  grid-row: 1 / span 50;
+  position: sticky;
+  top: calc(var(--header-height, 0px) + 12px);
+  align-self: start;
+  max-width: 200px;
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.toc button {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: .78rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toc button:hover { background: var(--surface-alt); }
+.toc button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.toc svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--muted);
+}
+.toc button:hover svg { color: var(--text); }
+.toc span { overflow-wrap: anywhere; }
+
+/* Заголовок раздела не должен прятаться под липкой шапкой после перехода. */
+.app-main > section > .card-header { scroll-margin-top: 12px; }
+.app-main > section { scroll-margin-top: calc(var(--header-height, 0px) + 12px); }
+
+@media (max-width: 1180px) {
+  .app-main { grid-template-columns: minmax(0, 1fr); }
+  .toc { grid-row: auto; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+}
+
+@media print {
+  .toc { display: none; }
+}

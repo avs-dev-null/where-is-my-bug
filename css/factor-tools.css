@@ -1,0 +1,86 @@
+.ft-row, .ft-level {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: .8rem;
+}
+.factor-header { container-type: inline-size; gap: 4px; }
+.ft-primary { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1; }
+.ft-primary .factor-name { padding-inline: 5px; }
+.factor-header .ft-row { flex: none; gap: 3px; font-size: .74rem; }
+.ft-row .ft-button { padding: 4px; }
+.ft-settings { display: flex; align-items: center; gap: 3px; }
+.ft-settings .weight-box { padding: 3px 4px; }
+.ft-settings .weight-box input { width: 42px; }
+.ft-settings button { width: 26px; padding-inline: 0; justify-content: center; }
+.ft-row .ft-clone svg { display: none; }
+@container (max-width: 460px) {
+  .factor-header .ft-row .ft-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 28px;
+    gap: 0;
+    font-size: 0;
+  }
+  .ft-row .ft-clone svg { display: block; }
+}
+@container (max-width: 330px) {
+  .ft-settings .weight-box input { width: 32px; appearance: textfield; }
+  .ft-settings .weight-box input::-webkit-inner-spin-button { appearance: none; }
+}
+.ft-level { gap: 1px; }
+
+.ft-button {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 7px;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ft-level .ft-button {
+  background: transparent;
+  border-color: transparent;
+  padding: 1px;
+  min-width: 23px;
+  min-height: 23px;
+}
+.ft-button:hover:not(:disabled), .ft-button[aria-pressed=true]:not(.ft-power) {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+.ft-power, .ft-lock { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.ft-lock svg, .ft-row svg { stroke-width: 1.5; }
+.ft-power svg, .ft-lock svg, .ft-row svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.ft-power svg { stroke-width: 2; }
+.ft-power[aria-pressed=false] { color: var(--danger); background: var(--danger-bg); }
+.ft-button:disabled { opacity: .4; cursor: not-allowed; }
+.ft-off .factor-name, .value-chip.ft-off input { text-decoration: line-through; color: var(--muted); }
+.factor-card.ft-off, .value-chip.ft-off { border-style: dashed; }
+.ft-dialog {
+  width: min(390px, 92vw);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.ft-dialog::backdrop { background: #0f172a55; }
+.ft-dialog form, .ft-dialog label { display: grid; gap: 12px; min-width: 0; }
+.ft-dialog label { font-size: .85rem; gap: 5px; }
+.ft-dialog :is(input, textarea) { width: 100%; min-width: 0; }
+.ft-dialog .btn-group { justify-content: flex-end; }

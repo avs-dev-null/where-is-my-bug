@@ -1,0 +1,27 @@
+#gridTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 12px 0;
+  font-size: .85rem;
+}
+#gridTools label { display: inline-flex; align-items: center; gap: 6px; }
+#gridTools input, #gridTools select { width: auto; max-width: 14rem; }
+#gridTools input[type=search] {
+  padding: 6px 9px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+#gridTools summary { cursor: pointer; color: var(--primary); }
+#gridTools output, #gridTools .grid-help { color: var(--muted); }
+#gridTools .grid-help { flex-basis: 100%; }
+#gridTools details:not([open]) + .grid-help { display: none; }
+#planTable tr[hidden] { display: none; }
+#planTable td.grid-selected { box-shadow: inset 0 0 0 2px var(--primary-border); background-color: var(--primary-soft); }
+#planTable td.grid-active { box-shadow: inset 0 0 0 2px var(--primary); }
+#planTable.grid-highlight td.grid-changed { background-color: var(--warn-bg); border-bottom: 2px solid var(--warn); }
+#planTable.grid-no-switches td.cell-switched { border-left: 0; font-weight: inherit; background-color: inherit; }
+.table-wrapper:has(> #planTable) { overflow-x: auto; }

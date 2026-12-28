@@ -1,0 +1,55 @@
+#operatorToolbar {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+#operatorPanel:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  margin-top: 6px;
+  padding: 8px;
+  font-size: .82rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+}
+#operatorToolbar :is(select, label, button) { max-width: 100%; }
+#operatorToolbar :focus-visible { outline: 2px solid var(--primary); }
+#operatorToolbar button:disabled { opacity: .55; cursor: default; }
+#gridActions [aria-expanded=true] {
+  background: var(--primary);
+  color: white;
+}
+#operatorPanel ol { max-height: 15rem; overflow: auto; }
+#operatorPaper { display: none; }
+@media print {
+  body:has(> #operatorPaper:not(:empty)) { background: white; }
+  body:has(> #operatorPaper:not(:empty)) > :not(#operatorPaper) { display: none !important; }
+  #operatorPaper:not(:empty) {
+    display: block;
+    color: black;
+    font: 9pt/1.2 sans-serif;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  #operatorPaper h2 { font-size: 12pt; margin: 0; }
+  #operatorPaper p { margin: 1.5mm 0; }
+  #operatorPaper table { table-layout: fixed; font: inherit; }
+  #operatorPaper thead { display: table-header-group; }
+  #operatorPaper tr { break-inside: avoid; }
+  #operatorPaper :is(th, td) {
+    position: static;
+    padding: 1mm;
+    height: 7mm;
+    white-space: normal;
+    color: black;
+    background: white;
+    border: .2mm solid #666;
+    box-shadow: none;
+  }
+  #operatorPaper .op-number { width: 9mm; }
+  #operatorPaper .op-result { width: 31mm; }
+  #operatorPaper .op-count { width: 20mm; }
+  #operatorPaper .op-notes { width: 17%; }
+  #operatorPaper .op-changed { font-weight: bold; }
+}

@@ -1,0 +1,27 @@
+.history-tools { flex-wrap: nowrap; }
+.history-tools button:disabled { opacity: .5; cursor: default; }
+.app-main .card-header { justify-content: flex-start; gap: 10px; flex-wrap: wrap; }
+.app-main .card-header > .btn-group { margin-left: auto; }
+.card-header > .header-actions { order: 1; justify-content: flex-end; }
+
+#sampleOptions:not([hidden]) { display: flex; }
+.section-fold { cursor: pointer; color: var(--primary); font-size: 1.2rem; padding: 2px 6px; border-radius: 5px; }
+.section-fold::before { content: '▾'; }
+.section-fold:hover { background: var(--primary-soft); }
+.folded .section-fold::before { content: '▸'; }
+.section-summary { margin-left: auto; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.card:not(.folded) > .card-header:has(.card-toggle-title) > .section-summary { display: none; }
+.folded > :not(.card-header), .folded > .card-header > .btn-group, .folded .hint-inline { display: none !important; }
+.folded > .card-header { margin-bottom: 0 !important; }
+.weight-rates { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+.weight-rates input { width: 6.5rem; }
+.weight-rates output { color: var(--primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 1120px) {
+  .history-tools #btnUndo, .history-tools #btnRedo { font-size: 0; }
+  #btnUndo::before, #btnRedo::before { font-size: 1rem; }
+  #btnUndo::before { content: '↶'; }
+  #undoRedo::before { content: '↷'; }
+}
+.lang-switch { display: inline-flex; gap: 2px; }
+.lang-switch .btn { padding-inline: 7px; }
+.lang-switch .active { background-color: var(--primary); border-color: var(--primary); color: #fff; }

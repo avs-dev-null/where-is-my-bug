@@ -1,0 +1,35 @@
+#plots {
+  min-width: 0;
+  grid-column: 1 / -1;
+  margin-block: 12px;
+  color: var(--text);
+}
+#plots details {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+#plots summary { cursor: pointer; font-weight: 600; }
+#plots .plot-controls, #plots .plot-panels {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  margin-top: 12px;
+}
+#plots .plot-controls label { display: grid; gap: 4px; min-width: 0; font-size: 13px; }
+#plots select { width: 100%; min-width: 0; }
+#plots .plot-key { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; font-size: 13px; }
+#plots .plot-ramp { width: 96px; height: 10px; background: linear-gradient(90deg, hsl(214 68% 96%), hsl(214 68% 34%)); }
+#plots .plot-panels { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+#plots section { min-width: 0; overflow-wrap: anywhere; }
+#plots h4 { margin: 8px 0; }
+#plots .plot-scroll { overflow-x: auto; }
+#plots table { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 13px; }
+#plots th, #plots td { position: static; padding: 6px; text-align: center; background: var(--surface-alt); border-radius: 3px; min-width: 76px; }
+#plots td { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#plots td:hover { outline: 2px solid var(--primary); }
+#plots small { display: block; font-weight: 400; }
+#plots svg { display: block; width: 100%; max-width: 780px; margin: auto; }
+#plots svg text { fill: var(--text); font-size: 12px; }
+#plots circle:hover { stroke: var(--text); stroke-width: 2; }

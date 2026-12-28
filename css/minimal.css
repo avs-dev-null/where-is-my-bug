@@ -1,0 +1,23 @@
+#minimalRanking:not(:empty) {
+  margin-block: 12px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+#minimalRanking header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+#minimalRanking h3 { margin: 0; font-size: .95rem; }
+#minimalRanking select { max-width: 100%; font: inherit; }
+#minimalRanking p { margin: 5px 0; }
+#minimalRanking ol { margin: 0; padding-inline-start: 1.5em; }
+#minimalRanking li { padding-block: 6px; border-top: 1px solid var(--border); }
+#minimalRanking summary { cursor: pointer; width: fit-content; text-decoration: underline dotted; }
+#minimalRanking details > div { padding-inline-start: 1em; }

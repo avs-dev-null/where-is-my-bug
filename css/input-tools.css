@@ -1,0 +1,44 @@
+#inputTools {
+  width: min(42rem, 96vw);
+  max-height: 92vh;
+  padding: 1.25rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 48px #0003;
+}
+
+#inputTools::backdrop { background: rgb(15 23 42 / 45%); }
+#inputTools [hidden] { display: none; }
+#inputTools form, #inputTools section { display: grid; gap: .7rem; min-width: 0; }
+#inputTools h2, #itPreview { margin: 0; }
+#inputTools h2 { font-size: 1.15rem; }
+#inputTools .it-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .6rem; }
+#inputTools #itNumbers { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+#inputTools label { min-width: 0; font-size: .85rem; }
+#inputTools :is(input:not([type=checkbox]), select, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: .2rem;
+  padding: .5rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+}
+#inputTools textarea { resize: vertical; tab-size: 12; }
+#inputTools small { color: var(--muted); font-size: .8rem; }
+#inputTools .it-warning { color: var(--danger); }
+#itPreview {
+  min-height: 3.5rem;
+  max-height: 20vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--surface-alt);
+  padding: .65rem;
+  border-radius: var(--radius);
+}
+#itStatus { overflow-wrap: anywhere; }
+#inputTools .it-actions { display: flex; justify-content: flex-end; gap: .5rem; }

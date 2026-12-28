@@ -1,0 +1,133 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-alt: #21262d;
+  --border: #30363d;
+  --border-strong: #484f58;
+  --text: #e6edf3;
+  --muted: #9da7b3;
+  --primary: #58a6ff;
+  --primary-hover: #79c0ff;
+  --primary-soft: #132a45;
+  --primary-border: #315d93;
+  --warn: #e3b341;
+  --warn-bg: #302718;
+  --warn-border: #805d1c;
+  --danger: #ff7b72;
+  --danger-bg: #381d21;
+  --danger-border: #8e3836;
+  --success: #56d364;
+  --success-bg: #132e20;
+  --success-border: #286837;
+  accent-color: var(--primary);
+}
+
+[data-theme="dark"] input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] :is(input[type="text"], input[type="number"], select, textarea) {
+  background-color: var(--bg);
+}
+
+[data-theme="dark"] .btn:where(:not(.btn-primary, .btn-danger)) {
+  background-color: var(--surface-alt);
+}
+[data-theme="dark"] .btn:hover { background-color: var(--border); }
+[data-theme="dark"] .btn-primary {
+  background-color: #238636;
+  border-color: #389347;
+  color: #fff;
+}
+[data-theme="dark"] .btn-primary:hover { background-color: #298e3c; }
+[data-theme="dark"] .res-opt-btn:is(.active, .active-ok, .active-fail, .active-skip) {
+  color: var(--bg);
+}
+
+[data-theme="dark"] .res-opt-btn.active-skip {
+  background-color: var(--muted);
+  border-color: var(--muted);
+}
+
+[data-theme="dark"] .btn-danger:hover { background-color: #552526; }
+[data-theme="dark"] .strategy-card:not(.active):hover { border-color: var(--primary-hover); }
+[data-theme="dark"] .toast {
+  background-color: var(--surface-alt);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--border-strong), 0 6px 24px #0008;
+}
+
+[data-theme="dark"] #factorDialog,
+[data-theme="dark"] #restoreDialog {
+  background-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--border-strong), 0 12px 40px #000a;
+}
+
+[data-theme="dark"] #factorDialog::backdrop,
+[data-theme="dark"] #restoreDialog::backdrop { background: #010409bf; }
+
+[data-theme="dark"] .bolt-btn.active,
+[data-theme="dark"] .chip-action.neg-active { background-color: #463413; }
+
+[data-theme="dark"] .drag-handle,
+[data-theme="dark"] .value-chip .val-drag-handle {
+  border-right-color: var(--border);
+  background-color: var(--surface-alt);
+  background-image: radial-gradient(var(--muted) 1px, transparent 1px),
+                    radial-gradient(var(--muted) 1px, transparent 1px);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+}
+
+[data-theme="dark"] .drag-handle:hover,
+[data-theme="dark"] .value-chip .val-drag-handle:hover { background-color: var(--border); }
+
+[data-theme="dark"] th { color: var(--text); }
+[data-theme="dark"] th.critical-th,
+[data-theme="dark"] td.cell-negative { color: var(--warn); }
+
+/* Не перекрываем при наведении фон переключений и значимых строк. */
+[data-theme="dark"] tr:hover td { background-color: var(--surface-alt); }
+[data-theme="dark"] td.cell-switched { background-color: var(--primary-soft); }
+[data-theme="dark"] #planTable tr.row-stat-high td,
+[data-theme="dark"] #planTable tr.row-stat-low td { background-color: transparent; }
+[data-theme="dark"] tr.row-stat-high { background-color: var(--danger-bg); }
+[data-theme="dark"] tr.row-stat-low { background-color: var(--success-bg); }
+
+/* table-ui.js задаёт цвет номера и сообщения пустой таблицы inline. */
+[data-theme="dark"] #planTable td:first-child { color: var(--muted) !important; }
+
+/* В table.css пропуск имеет приоритет над статистикой. */
+[data-theme="dark"] tr.row-skipped td {
+  background-color: #1c2128 !important;
+  color: var(--muted) !important;
+}
+[data-theme="dark"] tr.row-skipped td.cell-switched { border-left-color: var(--border-strong); }
+
+/* analytics.js помечает значимые факторы фоном непосредственно на tr. */
+[data-theme="dark"] .ztest-block tr[style*="background-color"] {
+  background-color: var(--primary-soft) !important;
+}
+[data-theme="dark"] .ztest-block tr[style*="background-color"]:hover td {
+  background-color: #193657;
+}
+
+[data-theme="dark"] .verdict-box.sig { color: var(--danger); }
+[data-theme="dark"] .stat-sig-badge.high {
+  color: var(--danger);
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+[data-theme="dark"] .summary-pill.economy,
+[data-theme="dark"] .stat-sig-badge.low {
+  color: var(--success);
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+}
